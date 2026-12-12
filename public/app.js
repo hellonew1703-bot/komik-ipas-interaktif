@@ -5,7 +5,7 @@ const episodes = [
     title: "Misteri Buah yang Menempel di Kulkas",
     short: "Magnet dan benda magnetis",
     emoji: "🧲",
-    artwork: "/images/episode-1",
+    artwork: "./images/episode-1",
     pageCount: 5,
     challenge: { question: "Benda mana yang termasuk feromagnetik?", options: ["Karet", "Paku besi", "Kertas"], answer: 1 }
   },
@@ -13,7 +13,7 @@ const episodes = [
     title: "Jurus Rahasia Membuat Magnet",
     short: "Menggosok, induksi, elektromagnet",
     emoji: "🧲",
-    artwork: "/images/episode-2",
+    artwork: "./images/episode-2",
     pageCount: 5,
     challenge: { question: "Cara membuat magnet yang memakai kumparan dan arus listrik adalah...", options: ["Menggosok", "Induksi", "Elektromagnetik"], answer: 2 }
   },
@@ -21,7 +21,7 @@ const episodes = [
     title: "Kenapa Mobil Balap Budi Mogok?",
     short: "Baterai, kutub, dan arus tertutup",
     emoji: "🏎️",
-    artwork: "/images/episode-3",
+    artwork: "./images/episode-3",
     pageCount: 5,
     challenge: { question: "Bagaimana arah pemasangan baterai yang aman untuk percobaan?", options: ["Sembarang", "Mengikuti kutub + dan -", "Langsung sentuh kabel"], answer: 1 }
   },
@@ -29,7 +29,7 @@ const episodes = [
     title: "Proyek Lampu Kota Cilik",
     short: "Rangkaian seri dan paralel",
     emoji: "🏙️",
-    artwork: "/images/episode-4",
+    artwork: "./images/episode-4",
     pageCount: 5,
     challenge: { question: "Jika satu lampu paralel mati, lampu lain tetap menyala karena...", options: ["Memiliki jalur sendiri", "Tidak ada arus", "Baterai habis"], answer: 0 }
   },
@@ -37,7 +37,7 @@ const episodes = [
     title: "Dari Kompas Kuno Hingga Kereta Melayang",
     short: "Kompas, Bumi, dan Maglev",
     emoji: "🧭",
-    artwork: "/images/episode-5",
+    artwork: "./images/episode-5",
     pageCount: 5,
     challenge: { question: "Prinsip kerja kereta Maglev memanfaatkan...", options: ["Gaya gesek udara", "Gaya tolak magnet", "Roda besar"], answer: 1 }
   }
@@ -248,13 +248,8 @@ function renderAI() {
     input.value = "";
     chat.insertAdjacentHTML("beforeend", `<div class="bubble ai">Sedang berpikir...</div>`);
     try {
-      const response = await fetch("/api/ai", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, provider: state.provider })
-      });
-      const data = await response.json();
-      chat.lastElementChild.textContent = data.text || data.error || "Maaf, jawabannya belum tersedia.";
+      chat.lastElementChild.textContent =
+        "Versi GitHub Pages belum terhubung ke layanan AI server. Gunakan ringkasan materi pada setiap episode.";
     } catch {
       chat.lastElementChild.textContent = "Koneksi AI belum tersedia. Coba lagi nanti.";
     }
@@ -315,15 +310,19 @@ function renderQuiz() {
 }
 
 function renderQR() {
-  const url = `${location.origin}/`;
+  const url = `${location.origin}${location.pathname}`;
   shell(`
     <main class="content qr">
       <h2>Akses Lewat QR Code</h2>
-      <p>Pindai kode berikut menggunakan kamera ponsel.</p>
-      <img src="/api/qr?url=${encodeURIComponent(url)}" alt="QR Code aplikasi">
-      <p><small>${url}</small></p>
+      <p>Di Google Chrome, buka situs ini lalu pilih menu <strong>Bagikan → Buat kode QR</strong>. Browser akan membuat QR secara lokal.</p>
+      <div class="qr-url"><strong>URL situs:</strong><br><small>${url}</small></div>
+      <button class="secondary-btn" id="copyURL">Salin URL Situs</button>
     </main>
   `);
+  document.querySelector("#copyURL").addEventListener("click", async () => {
+    await navigator.clipboard?.writeText(url);
+    alert("URL situs sudah disalin.");
+  });
 }
 
 route("home");

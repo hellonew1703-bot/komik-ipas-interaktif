@@ -70,4 +70,5 @@ button { cursor: pointer; }
 .bottom-nav small { font-size:11px; }
 .qr { text-align:center; }
 .qr img { width:220px; max-width:70%; border:12px solid white; box-shadow:0 6px 20px #64748b33; border-radius:16px; }
+.qr-url { margin:16px 0 12px; padding:14px; border-radius:14px; background:#eef2ff; overflow-wrap:anywhere; }
 .feedback { margin-top:10px; font-weight:800; }

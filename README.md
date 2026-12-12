@@ -31,3 +31,13 @@ Pada server publik, tambahkan API key sebagai environment variable hosting—jan
 ## QR Code
 
 Menu QR Code membuat kode dari URL situs yang sedang dibuka. Cetak atau bagikan QR tersebut setelah aplikasi memiliki URL publik.
+
+## Deploy gratis dengan GitHub Pages
+
+Versi GitHub Pages sepenuhnya statis dan tidak menjalankan API Tanya AI:
+
+1. Ubah repository menjadi publik.
+2. Buka **Settings → Pages**.
+3. Pada **Build and deployment**, pilih Source **GitHub Actions**.
+4. Jalankan workflow **Deploy GitHub Pages** atau push perubahan ke branch `main`.
+5. URL situs akan berbentuk `https://hellonew1703-bot.github.io/komik-ipas-interaktif/`.
