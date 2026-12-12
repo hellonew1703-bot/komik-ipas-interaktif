@@ -4,6 +4,8 @@ const episodes = [
   {
     title: "Misteri Buah yang Menempel di Kulkas",
     short: "Benda magnetis dan non-magnetis",
+    badge: "Pertemuan 1 · Topik A",
+    summary: "Siti, Budi, dan Bu Guru Dewi mengenal benda magnetis dan non-magnetis.",
     icon: "🧲",
     artwork: "./images/episode-1",
     pageCount: 5
@@ -11,6 +13,8 @@ const episodes = [
   {
     title: "Jurus Rahasia Membuat Magnet",
     short: "Menggosok, induksi, dan elektromagnet",
+    badge: "Pertemuan 2 · Topik A",
+    summary: "Membuat magnet dengan cara menggosok, induksi, dan elektromagnetik.",
     icon: "🧲",
     artwork: "./images/episode-2",
     pageCount: 5
@@ -18,6 +22,8 @@ const episodes = [
   {
     title: "Kenapa Mobil Balap Budi Mogok?",
     short: "Baterai, arus tertutup, keselamatan",
+    badge: "Pertemuan 3 · Topik B",
+    summary: "Memeriksa baterai, rangkaian tertutup, dan keselamatan listrik.",
     icon: "🏎️",
     artwork: "./images/episode-3",
     pageCount: 5
@@ -25,6 +31,8 @@ const episodes = [
   {
     title: "Proyek Lampu Kota Cilik",
     short: "Rangkaian seri dan paralel",
+    badge: "Pertemuan 4 · Topik B",
+    summary: "Membandingkan rangkaian seri dan paralel serta belajar hemat energi.",
     icon: "💡",
     artwork: "./images/episode-4",
     pageCount: 5
@@ -32,6 +40,8 @@ const episodes = [
   {
     title: "Dari Kompas Hingga Kereta Melayang",
     short: "Kompas, Bumi, dan Maglev",
+    badge: "Pertemuan 5 · Topik C",
+    summary: "Mengenal medan magnet Bumi, kompas, dan teknologi kereta Maglev.",
     icon: "🧭",
     artwork: "./images/episode-5",
     pageCount: 5
@@ -96,77 +106,77 @@ const quiz = [
 
 const panelNotes = [
   [
-    ["Narator", "Petualangan dimulai! Amati buah dan benda-benda di sekitar kulkas."],
-    ["Budi", "Menurutmu, apakah semua benda bisa ditarik magnet? Yuk perhatikan petunjuk gambarnya."],
-    ["Sobat IPAS", "Tantangan kecil! Pilih benda yang biasanya tertarik kuat oleh magnet."],
-    ["Siti", "Coba bandingkan benda dari logam dengan benda dari plastik atau kayu."],
-    ["Narator", "Ingat: besi dan baja mudah ditarik magnet, sedangkan plastik dan kayu tidak."]
+    ["Siti", "Bu Guru Dewi, kenapa stiker magnet ini bisa menempel kuat di pintu kulkas, ya?"],
+    ["Bu Guru Dewi", "Magnet punya gaya tarik! Tapi tidak semua benda bisa ditarik magnet. Yuk kita coba dekatkan ke sendok besi dan plastik."],
+    ["Bu Guru Dewi", "Coba bantu Siti menebak benda mana yang termasuk benda magnetis (feromagnetik)!"],
+    ["Budi", "Wah, ternyata magnet punya kutub utara dan selatan juga! Kutub senama tolak-menolak, kutub berbeda tarik-menarik."],
+    ["Bu Guru Dewi", "Hebat! Sekarang kalian sudah tahu bedanya benda magnetis dan non-magnetis."]
   ],
   [
-    ["Bu Dewi", "Sekarang kita belajar beberapa cara sederhana untuk membuat magnet."],
-    ["Budi", "Amati bagaimana magnet digosokkan pada paku dengan arah yang sama."],
-    ["Narator", "Ada juga cara induksi: benda besi dapat memiliki sifat magnet saat didekatkan ke magnet."],
-    ["Sobat IPAS", "Tantangan! Cara mana yang memakai kumparan dan arus listrik?"],
-    ["Siti", "Elektromagnet menjadi magnet saat arus mengalir dan dapat kehilangan sifat magnetnya saat arus berhenti."]
+    ["Budi", "Klip kertasnya jatuh! Bagaimana cara membuat paku ini jadi magnet sementara tanpa magnet pabrik?"],
+    ["Bu Guru Dewi", "Ada 3 cara: menggosok searah dengan magnet, induksi (mendekatkan benda ke magnet), dan elektromagnetik memakai lilitan kawat dan baterai."],
+    ["Siti", "Kalau kita melilitkan kawat ke paku lalu menghubungkannya ke baterai, cara itu disebut apa?"],
+    ["Budi", "Yeay! Pakuku berhasil menarik klip kecil! Kalau baterainya dilepas, sifat magnetnya jadi hilang ya, Bu?"],
+    ["Bu Guru Dewi", "Betul sekali, Budi! Elektromagnet bersifat sementara selama arus listrik mengalir."]
   ],
   [
     ["Budi", "Mobil mainanku mogok. Mari periksa baterai dan rangkaiannya dengan teliti."],
-    ["Bu Dewi", "Baterai punya kutub positif dan negatif. Perhatikan tanda pada tempat baterai."],
-    ["Narator", "Arus listrik mengalir jika rangkaiannya tersambung membentuk jalur tertutup."],
-    ["Sobat IPAS", "Tantangan keselamatan! Pilih tindakan yang paling aman saat menggunakan listrik."],
-    ["Bu Dewi", "Jangan sentuh listrik dengan tangan basah dan jangan bermain dekat instalasi listrik."]
+    ["Siti", "Coba lihat arah kutub (+) dan (-) baterainya, Budi! Arus listrik mengalir pada rangkaian tertutup."],
+    ["Bu Guru Dewi", "Sebelum menyalakan alat listrik, perhatikan aturan keselamatan ini ya!"],
+    ["Budi", "Setelah posisi baterai dibetulkan dan rangkaiannya tertutup, mobilnya melaju lagi!"],
+    ["Bu Guru Dewi", "Bagus! Selalu periksa kutub baterai dan jaga keselamatan saat bermain dengan listrik."]
   ],
   [
-    ["Siti", "Kota kecil kita punya lampu-lampu yang perlu dinyalakan."],
-    ["Budi", "Pada rangkaian seri, semua lampu tersambung pada satu jalur."],
-    ["Sobat IPAS", "Tantangan! Pilih ciri rangkaian paralel yang tepat."],
-    ["Bu Dewi", "Rangkaian paralel memiliki cabang sehingga lampu lain dapat tetap menyala jika satu cabang mati."],
-    ["Narator", "Gunakan sakelar seperlunya dan biasakan menghemat energi."]
+    ["Siti", "Bu, pada rangkaian seri ini, kenapa semua lampu mati saat satu lampu dilepas?"],
+    ["Bu Guru Dewi", "Karena rangkaian seri hanya punya satu jalur arus. Pada rangkaian paralel, tiap lampu punya cabang sendiri!"],
+    ["Budi", "Di kota cilik kita, lampu jalan bagusnya pakai rangkaian apa supaya bisa dinyalakan satu per satu?"],
+    ["Siti", "Sekarang rumah di kota cilik kita bisa menyala terang dan hemat energi!"],
+    ["Bu Guru Dewi", "Matikan lampu kalau tidak dipakai ya, itu tanda kita peduli hemat energi."]
   ],
   [
-    ["Budi", "Jarum kompas membantu kita mengenali arah."],
-    ["Bu Dewi", "Bumi memiliki medan magnet yang membuatnya bertindak seperti magnet raksasa."],
-    ["Sobat IPAS", "Tantangan terakhir! Gaya apa yang dimanfaatkan kereta Maglev agar dapat melayang?"],
-    ["Siti", "Teknologi terus berkembang untuk membantu manusia bepergian dan menjelajah."],
-    ["Narator", "Hebat, petualangan magnet dan listrik sudah selesai. Terus semangat belajar!"]
+    ["Budi", "Kenapa jarum kompas selalu mengarah utara-selatan ke mana pun kita putar?"],
+    ["Bu Guru Dewi", "Karena Bumi memiliki medan magnet raksasa! Jarum kompas menyesuaikan diri dengan medan magnet Bumi."],
+    ["Siti", "Kereta cepat Maglev bisa melayang di atas rel tanpa roda karena memanfaatkan gaya apa?"],
+    ["Budi", "Dari kompas penunjuk arah sampai kereta melayang, sains magnet seru banget!"],
+    ["Bu Guru Dewi", "Selamat! Semua 5 episode sudah selesai. Yuk lanjut ke Evaluasi Akhir Bab 3!"]
   ]
 ];
 
 const pageQuizzes = {
   "0-2": {
-    question: "Benda manakah yang biasanya tertarik kuat oleh magnet?",
-    options: ["Paku besi", "Penghapus karet", "Sumpit kayu"],
+    question: "Benda manakah yang dapat ditarik kuat oleh magnet?",
+    options: ["Paku dan penjepit kertas dari besi", "Penghapus karet dan penggaris plastik", "Sendok kayu dan kertas tisu"],
     answer: 0,
-    success: "Tepat! Besi mudah ditarik magnet. ⭐",
-    error: "Belum tepat. Cari benda yang terbuat dari besi."
+    success: "Benar! Besi termasuk benda magnetis (feromagnetik). +1 Bintang!",
+    error: "Belum tepat. Coba ingat benda yang berbahan besi."
   },
-  "1-3": {
-    question: "Cara membuat magnet yang menggunakan kumparan dan arus listrik disebut...",
-    options: ["Menggosok searah", "Induksi", "Elektromagnetik"],
-    answer: 2,
-    success: "Betul! Itu adalah cara elektromagnetik. ⭐",
-    error: "Coba ingat cara yang memakai kumparan dan baterai."
+  "1-2": {
+    question: "Pembuatan magnet dengan aliran listrik pada lilitan kawat disebut...",
+    options: ["Elektromagnetik", "Menggosok bolak-balik", "Induksi"],
+    answer: 0,
+    success: "Tepat sekali! Itu cara elektromagnetik. +1 Bintang!",
+    error: "Cara ini memakai arus listrik dari baterai."
   },
   "2-3": {
-    question: "Manakah kebiasaan yang aman saat menggunakan listrik?",
-    options: ["Menyentuh stopkontak dengan tangan basah", "Meminta bantuan orang dewasa saat perlu", "Menumpuk banyak steker"],
-    answer: 1,
-    success: "Bagus! Keselamatan listrik selalu penting. ⭐",
-    error: "Pilih tindakan yang menjaga tubuh tetap aman."
+    question: "Apa aturan keselamatan listrik yang tepat?",
+    options: ["Jangan menyentuh sakelar atau stopkontak saat tangan basah", "Menusukkan benda logam ke stopkontak", "Menarik kabel listrik dengan kasar"],
+    answer: 0,
+    success: "Hebat! Tangan basah bisa menghantarkan listrik dan berbahaya. +1 Bintang!",
+    error: "Ingat keselamatan diri dan hindari air dekat listrik."
   },
   "3-2": {
-    question: "Apa ciri rangkaian paralel?",
-    options: ["Hanya memiliki satu jalur", "Memiliki jalur bercabang", "Semua lampu pasti mati bersama"],
-    answer: 1,
-    success: "Benar! Rangkaian paralel memiliki cabang. ⭐",
-    error: "Pikirkan rangkaian yang memiliki lebih dari satu jalur."
+    question: "Rangkaian yang memiliki jalur bercabang dan lampu dapat menyala atau padam sendiri adalah...",
+    options: ["Rangkaian paralel", "Rangkaian seri", "Rangkaian terbuka"],
+    answer: 0,
+    success: "Mantap! Rangkaian paralel memiliki jalur bercabang. +1 Bintang!",
+    error: "Ingat perbedaan jalur tunggal (seri) dan bercabang (paralel)."
   },
   "4-2": {
-    question: "Kereta Maglev memanfaatkan gaya apa agar dapat melayang?",
-    options: ["Gaya magnet", "Gaya gesek roda", "Gaya pegas"],
+    question: "Kereta Maglev dapat melayang tanpa roda karena memanfaatkan...",
+    options: ["Gaya tolak-menolak dan tarik-menarik magnet", "Sayap pesawat terbang", "Roda karet besar"],
     answer: 0,
-    success: "Hebat! Maglev memanfaatkan gaya magnet. ⭐",
-    error: "Petunjuknya ada pada nama materi petualangan kita."
+    success: "Hebat! Gaya magnet membuat kereta Maglev melayang. +1 Bintang!",
+    error: "Ingat topik kita: pemanfaatan gaya magnet pada teknologi modern."
   }
 };
 
@@ -248,21 +258,35 @@ function renderCover() {
         <div class="magnet">🧲</div>
       </div>
       <h1>Petualangan<br><em>Magnet & Listrik</em></h1>
-      <p>Baca komik, selesaikan tantangan, dan uji pemahamanmu!</p>
-      <button class="start-button" id="startButton">Mulai Petualangan <span>➜</span></button>
+      <p>Komik Interaktif IPAS Kelas V · 5 episode seru + kuis dan Sobat IPAS</p>
+      <div class="cover-actions">
+        <button class="start-button" id="startButton">📖 Mulai Petualangan Komik <span>➜</span></button>
+        <button class="cover-secondary" id="aiButton">🤖 Tanya Sobat IPAS</button>
+        <button class="cover-secondary" id="quizButton">🏆 Evaluasi Akhir Bab 3</button>
+        <button class="cover-guide" id="guideButton" aria-expanded="false">💡 Petunjuk Belajar <span>▼</span></button>
+        <div class="guide-card" id="guideCard" hidden>
+          Pilih episode, baca setiap panel, dan jawab kuis mini untuk mendapat bintang. Setelah itu, coba Sobat IPAS atau Evaluasi Akhir Bab 3.
+        </div>
+      </div>
     </main>
   `);
   document.querySelector("#startButton").onclick = () => route("map");
+  document.querySelector("#aiButton").onclick = () => route("ai");
+  document.querySelector("#quizButton").onclick = () => {
+    state.quizIndex = 0;
+    state.quizScore = 0;
+    state.quizLocked = false;
+    route("quiz");
+  };
+  document.querySelector("#guideButton").onclick = (event) => {
+    const guide = document.querySelector("#guideCard");
+    guide.hidden = !guide.hidden;
+    event.currentTarget.setAttribute("aria-expanded", String(!guide.hidden));
+  };
 }
 
 function renderMap() {
   const percent = Math.round((completed.size / episodes.length) * 100);
-  const nodes = episodes.map((episode, index) => `
-    <button class="map-node ${completed.has(index) ? "done" : ""}" data-node="episode" data-index="${index}">
-      <span class="node-icon">${completed.has(index) ? "✓" : episode.icon}</span>
-      <span class="node-copy"><b>Episode ${index + 1}</b><small>${episode.title}</small></span>
-    </button>
-  `).join("");
 
   shell(`
     <main class="map-screen">
@@ -272,7 +296,13 @@ function renderMap() {
       </div>
       <div class="progress-track"><span style="width:${percent}%"></span></div>
       <div class="map-path">
-        ${nodes}
+        ${episodes.map((episode, index) => `
+          <button class="episode-card map-node ${completed.has(index) ? "done" : ""}" data-node="episode" data-index="${index}">
+            <div class="ep-top"><span class="ep-tag">${episode.badge}</span><span class="node-icon">${completed.has(index) ? "✓" : episode.icon}</span></div>
+            <span class="ep-title">Episode ${index + 1}: ${episode.title}</span>
+            <span class="ep-desc">${episode.summary}</span>
+          </button>
+        `).join("")}
         <button class="map-node ai-node" data-node="ai">
           <span class="node-icon">🤖</span>
           <span class="node-copy"><b>Tanya Sobat AI</b><small>Bertanya dan belajar</small></span>
@@ -374,7 +404,7 @@ function renderComic() {
       ` : ""}
         <div class="comic-controls">
           <button id="prevPage" ${panelIndex === 0 ? "disabled" : ""}>⬅️ Sebelumnya</button>
-          <button id="nextPage">${lastPanel ? "Selesai 🎉" : "Lanjut ➡️"}</button>
+          <button id="nextPage">${lastPanel ? "Lanjut Evaluasi 🏆" : "Lanjut ➡️"}</button>
         </div>
       </section>
     </main>
@@ -392,7 +422,10 @@ function renderComic() {
     if (!lastPanel) {
       openPanel(panelIndex + 1);
     } else {
-      route("map");
+      state.quizIndex = 0;
+      state.quizScore = 0;
+      state.quizLocked = false;
+      route("quiz");
     }
   };
 
