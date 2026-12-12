@@ -5,55 +5,40 @@ const episodes = [
     title: "Misteri Buah yang Menempel di Kulkas",
     short: "Magnet dan benda magnetis",
     emoji: "🧲",
-    panels: [
-      { art: "👧🏽🧲🥄", speaker: "Siti", text: "Wah, magnet ini tertarik kuat ke sendok!" },
-      { art: "👩🏫🔍🧲", speaker: "Bu Dewi", text: "Coba bedakan benda besi, kayu, plastik, dan kertas.", fact: "Benda feromagnetik mudah ditarik magnet, misalnya besi dan baja." },
-      { art: "👧🏽👦🏽📎", speaker: "Siti", text: "Klíp kertas tertarik, tetapi pensil tidak. Sekarang aku tahu!" }
-    ],
+    artwork: "/images/episode-1",
+    pageCount: 5,
     challenge: { question: "Benda mana yang termasuk feromagnetik?", options: ["Karet", "Paku besi", "Kertas"], answer: 1 }
   },
   {
     title: "Jurus Rahasia Membuat Magnet",
     short: "Menggosok, induksi, elektromagnet",
     emoji: "🧲",
-    panels: [
-      { art: "👦🏽🧲🔩", speaker: "Budi", text: "Ada magnet pabrikan. Bisa memagarnya dibuat sendiri?" },
-      { art: "👧🏽🔄🧲", speaker: "Siti", text: "Aku menggosok paku searah, berulang kali.", fact: "Menggosok searah menyusun magnet elemennya menjadi seragam." },
-      { art: "🔋🧵🧲", speaker: "Bu Dewi", text: "Induksi dan elektromagnet dapat membuat magnet sementara." }
-    ],
+    artwork: "/images/episode-2",
+    pageCount: 5,
     challenge: { question: "Cara membuat magnet yang memakai kumparan dan arus listrik adalah...", options: ["Menggosok", "Induksi", "Elektromagnetik"], answer: 2 }
   },
   {
     title: "Kenapa Mobil Balap Budi Mogok?",
     short: "Baterai, kutub, dan arus tertutup",
     emoji: "🏎️",
-    panels: [
-      { art: "👦🏽🏎️🔋", speaker: "Budi", text: "Mobil remote berhenti. Apakah baterainya terpasang terbalik?" },
-      { art: "➕🔋➖", speaker: "Bu Dewi", text: "Pasang kutub positif dan negatif sesuai jalur rangkaian.", fact: "Arus mengalir pada rangkaian tertutup; jangan sentuh listrik dengan tangan basah." },
-      { art: "👦🏽👍🏎️", speaker: "Budi", text: "Sekarang aku akan memeriksa kabel dan sumber listrik dengan aman." }
-    ],
+    artwork: "/images/episode-3",
+    pageCount: 5,
     challenge: { question: "Bagaimana arah pemasangan baterai yang aman untuk percobaan?", options: ["Sembarang", "Mengikuti kutub + dan -", "Langsung sentuh kabel"], answer: 1 }
   },
   {
     title: "Proyek Lampu Kota Cilik",
     short: "Rangkaian seri dan paralel",
     emoji: "🏙️",
-    panels: [
-      { art: "👧🏽💡🏙️", speaker: "Siti", text: "Satu lampu mati, ternyata semua lampu ikut mati." },
-      { art: "🔴💡—💡", speaker: "Bu Dewi", text: "Pada rangkaian seri, lampu berada pada satu jalur.", fact: "Pada rangkaian paralel, lampu memiliki jalur sendiri sehingga dapat menyala mandiri." },
-      { art: "💡🔀💡🏠", speaker: "Siti", text: "Aku ubah menjadi rangkaian paralel. Hemat juga!" }
-    ],
+    artwork: "/images/episode-4",
+    pageCount: 5,
     challenge: { question: "Jika satu lampu paralel mati, lampu lain tetap menyala karena...", options: ["Memiliki jalur sendiri", "Tidak ada arus", "Baterai habis"], answer: 0 }
   },
   {
     title: "Dari Kompas Kuno Hingga Kereta Melayang",
     short: "Kompas, Bumi, dan Maglev",
     emoji: "🧭",
-    panels: [
-      { art: "👦🏽🧭⬆️", speaker: "Budi", text: "Jarum kompas selalu menunjuk arah utara." },
-      { art: "🌍🧲🧭", speaker: "Bu Dewi", text: "Bumi bertindak seperti magnet raksasa.", fact: "Jarum kompas membantu navigasi karena bereaksi terhadap medan magnet Bumi." },
-      { art: "🚄✨🛤️", speaker: "Siti", text: "Kereta Maglev melayang berkat gaya tolak-menolak magnet!" }
-    ],
+    artwork: "/images/episode-5",
+    pageCount: 5,
     challenge: { question: "Prinsip kerja kereta Maglev memanfaatkan...", options: ["Gaya gesek udara", "Gaya tolak magnet", "Roda besar"], answer: 1 }
   }
 ];
@@ -171,20 +156,18 @@ function renderEpisodes() {
 
 function renderReader() {
   const episode = episodes[state.episode];
-  const panel = episode.panels[state.panel];
-  const lastPanel = state.panel === episode.panels.length - 1;
+  const lastPanel = state.panel === episode.pageCount - 1;
   shell(`
     <main class="content reader">
       <h2>Episode ${state.episode + 1}: ${episode.title}</h2>
-      <div class="comic-panel ${state.episode === 4 ? "night" : ""}">
-        <div class="speech ${state.panel % 2 ? "right" : ""}"><strong>${panel.speaker}:</strong> ${panel.text}</div>
-        <div class="panel-art">${panel.art}</div>
-      </div>
-      ${panel.fact ? `<div class="science-box">💡 <strong>Fakta IPAS</strong><br>${panel.fact}</div>` : ""}
+      <figure class="comic-page">
+        <img src="${episode.artwork}/page-${state.panel + 1}.jpg" alt="${episode.title}, halaman ${state.panel + 1}" decoding="async">
+        <figcaption>Halaman ${state.panel + 1} dari ${episode.pageCount}</figcaption>
+      </figure>
       ${lastPanel ? renderChallenge(episode) : ""}
       <div class="reader-controls">
         <button id="previous" ${state.panel === 0 ? "disabled" : ""}>← Sebelumnya</button>
-        <button id="next">${lastPanel ? "Selesai" : "Berikutnya →"}</button>
+        <button id="next">${lastPanel ? "Selesai membaca" : "Berikutnya →"}</button>
       </div>
     </main>
   `);
