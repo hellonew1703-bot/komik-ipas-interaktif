@@ -94,6 +94,82 @@ const quiz = [
   }
 ];
 
+const panelNotes = [
+  [
+    ["Narator", "Petualangan dimulai! Amati buah dan benda-benda di sekitar kulkas."],
+    ["Budi", "Menurutmu, apakah semua benda bisa ditarik magnet? Yuk perhatikan petunjuk gambarnya."],
+    ["Sobat IPAS", "Tantangan kecil! Pilih benda yang biasanya tertarik kuat oleh magnet."],
+    ["Siti", "Coba bandingkan benda dari logam dengan benda dari plastik atau kayu."],
+    ["Narator", "Ingat: besi dan baja mudah ditarik magnet, sedangkan plastik dan kayu tidak."]
+  ],
+  [
+    ["Bu Dewi", "Sekarang kita belajar beberapa cara sederhana untuk membuat magnet."],
+    ["Budi", "Amati bagaimana magnet digosokkan pada paku dengan arah yang sama."],
+    ["Narator", "Ada juga cara induksi: benda besi dapat memiliki sifat magnet saat didekatkan ke magnet."],
+    ["Sobat IPAS", "Tantangan! Cara mana yang memakai kumparan dan arus listrik?"],
+    ["Siti", "Elektromagnet menjadi magnet saat arus mengalir dan dapat kehilangan sifat magnetnya saat arus berhenti."]
+  ],
+  [
+    ["Budi", "Mobil mainanku mogok. Mari periksa baterai dan rangkaiannya dengan teliti."],
+    ["Bu Dewi", "Baterai punya kutub positif dan negatif. Perhatikan tanda pada tempat baterai."],
+    ["Narator", "Arus listrik mengalir jika rangkaiannya tersambung membentuk jalur tertutup."],
+    ["Sobat IPAS", "Tantangan keselamatan! Pilih tindakan yang paling aman saat menggunakan listrik."],
+    ["Bu Dewi", "Jangan sentuh listrik dengan tangan basah dan jangan bermain dekat instalasi listrik."]
+  ],
+  [
+    ["Siti", "Kota kecil kita punya lampu-lampu yang perlu dinyalakan."],
+    ["Budi", "Pada rangkaian seri, semua lampu tersambung pada satu jalur."],
+    ["Sobat IPAS", "Tantangan! Pilih ciri rangkaian paralel yang tepat."],
+    ["Bu Dewi", "Rangkaian paralel memiliki cabang sehingga lampu lain dapat tetap menyala jika satu cabang mati."],
+    ["Narator", "Gunakan sakelar seperlunya dan biasakan menghemat energi."]
+  ],
+  [
+    ["Budi", "Jarum kompas membantu kita mengenali arah."],
+    ["Bu Dewi", "Bumi memiliki medan magnet yang membuatnya bertindak seperti magnet raksasa."],
+    ["Sobat IPAS", "Tantangan terakhir! Gaya apa yang dimanfaatkan kereta Maglev agar dapat melayang?"],
+    ["Siti", "Teknologi terus berkembang untuk membantu manusia bepergian dan menjelajah."],
+    ["Narator", "Hebat, petualangan magnet dan listrik sudah selesai. Terus semangat belajar!"]
+  ]
+];
+
+const pageQuizzes = {
+  "0-2": {
+    question: "Benda manakah yang biasanya tertarik kuat oleh magnet?",
+    options: ["Paku besi", "Penghapus karet", "Sumpit kayu"],
+    answer: 0,
+    success: "Tepat! Besi mudah ditarik magnet. ⭐",
+    error: "Belum tepat. Cari benda yang terbuat dari besi."
+  },
+  "1-3": {
+    question: "Cara membuat magnet yang menggunakan kumparan dan arus listrik disebut...",
+    options: ["Menggosok searah", "Induksi", "Elektromagnetik"],
+    answer: 2,
+    success: "Betul! Itu adalah cara elektromagnetik. ⭐",
+    error: "Coba ingat cara yang memakai kumparan dan baterai."
+  },
+  "2-3": {
+    question: "Manakah kebiasaan yang aman saat menggunakan listrik?",
+    options: ["Menyentuh stopkontak dengan tangan basah", "Meminta bantuan orang dewasa saat perlu", "Menumpuk banyak steker"],
+    answer: 1,
+    success: "Bagus! Keselamatan listrik selalu penting. ⭐",
+    error: "Pilih tindakan yang menjaga tubuh tetap aman."
+  },
+  "3-2": {
+    question: "Apa ciri rangkaian paralel?",
+    options: ["Hanya memiliki satu jalur", "Memiliki jalur bercabang", "Semua lampu pasti mati bersama"],
+    answer: 1,
+    success: "Benar! Rangkaian paralel memiliki cabang. ⭐",
+    error: "Pikirkan rangkaian yang memiliki lebih dari satu jalur."
+  },
+  "4-2": {
+    question: "Kereta Maglev memanfaatkan gaya apa agar dapat melayang?",
+    options: ["Gaya magnet", "Gaya gesek roda", "Gaya pegas"],
+    answer: 0,
+    success: "Hebat! Maglev memanfaatkan gaya magnet. ⭐",
+    error: "Petunjuknya ada pada nama materi petualangan kita."
+  }
+};
+
 const store = {
   get(key, fallback) {
     try {
@@ -110,6 +186,8 @@ const store = {
   }
 };
 
+const solvedPanelQuizzes = new Set(store.get("solvedPanelQuizzes", []));
+
 let state = {
   view: "cover",
   episode: 0,
@@ -122,23 +200,26 @@ let state = {
 let completed = new Set(store.get("completedEpisodes", []));
 
 function shell(content) {
+  const topbar = state.view === "comic" ? "" : `
+    <header class="topbar">
+      <button class="round-button" id="homeButton" aria-label="Beranda">⌂</button>
+      <div>
+        <small>Belajar sambil berpetualang</small>
+        <strong>IPAS Kelas V</strong>
+      </div>
+      <button class="round-button" id="musicButton" aria-label="Suara">♪</button>
+    </header>
+  `;
   app.innerHTML = `
     <div class="phone-shell">
-      <header class="topbar">
-        <button class="round-button" id="homeButton" aria-label="Beranda">⌂</button>
-        <div>
-          <small>Belajar sambil berpetualang</small>
-          <strong>IPAS Kelas V</strong>
-        </div>
-        <button class="round-button" id="musicButton" aria-label="Suara">♪</button>
-      </header>
+      ${topbar}
       ${content}
     </div>
   `;
-  document.querySelector("#homeButton").onclick = () => route("map");
-  document.querySelector("#musicButton").onclick = (event) => {
+  document.querySelector("#homeButton")?.addEventListener("click", () => route("map"));
+  document.querySelector("#musicButton")?.addEventListener("click", (event) => {
     event.currentTarget.classList.toggle("on");
-  };
+  });
 }
 
 function route(view) {
@@ -230,54 +311,107 @@ function openEpisode(index) {
   route("comic");
 }
 
+function openPanel(index) {
+  const boundedIndex = Math.max(0, Math.min(24, index));
+  state.episode = Math.floor(boundedIndex / 5);
+  state.page = boundedIndex % 5;
+  renderComic();
+}
+
 function renderComic() {
   const episode = episodes[state.episode];
-  const lastPage = state.page === episode.pageCount - 1;
+  const panelIndex = state.episode * episode.pageCount + state.page;
+  const panelNumber = panelIndex + 1;
+  const lastPanel = panelIndex === 24;
+  const episodeLastPage = state.page === episode.pageCount - 1;
   const imageURL = new URL(`${episode.artwork}/page-${state.page + 1}.jpg`, import.meta.url);
+  const [speaker, dialogue] = panelNotes[state.episode][state.page];
+  const panelQuiz = pageQuizzes[`${state.episode}-${state.page}`];
 
   shell(`
     <main class="comic-screen">
       <div class="comic-heading">
         <button class="back-button" id="comicBack">‹ Peta</button>
-        <b>Episode ${state.episode + 1} · ${state.page + 1}/${episode.pageCount}</b>
-        <span>${episode.icon}</span>
+        <b>✨ Komik Interaktifku</b>
+        <div class="comic-status">
+          <span class="comic-pill" id="progressBadge">${panelNumber} / 25</span>
+          <span class="comic-pill">⭐ <span id="starCount">${solvedPanelQuizzes.size}</span></span>
+        </div>
       </div>
-      <figure class="comic-frame">
-        <img src="${imageURL}" alt="${episode.title}, halaman ${state.page + 1}">
-        <figcaption>Halaman ${state.page + 1} dari ${episode.pageCount}</figcaption>
-      </figure>
-      ${lastPage ? `
+      <section class="panel-area">
+        <figure class="comic-frame panel-frame">
+          <span class="panel-tag">Panel ${String(panelNumber).padStart(2, "0")} · Episode ${state.episode + 1}</span>
+          <img src="${imageURL}" alt="${episode.title}, halaman ${state.page + 1}">
+        </figure>
+        <section class="dialogue-box">
+          <span class="speaker-name">${speaker}</span>
+          <p>${dialogue}</p>
+        </section>
+        ${panelQuiz ? `
+          <section class="panel-quiz" aria-labelledby="panelQuizQuestion">
+            <b>💡 Kuis mini</b>
+            <p id="panelQuizQuestion">${panelQuiz.question}</p>
+            <div class="panel-choices">
+              ${panelQuiz.options.map((option, index) => `
+                <button class="panel-choice" data-answer="${index}">${String.fromCharCode(65 + index)}. ${option}</button>
+              `).join("")}
+            </div>
+            <p class="panel-feedback" id="panelFeedback" role="status" aria-live="polite"></p>
+          </section>
+        ` : ""}
+        ${panelIndex === 5 ? `
+          <section class="panel-branch">
+            <b>🔀 Mau ke mana, penjelajah?</b>
+            <button class="panel-choice" data-panel-target="6">🧲 Lanjut ke episode membuat magnet</button>
+            <button class="panel-choice" data-panel-target="4">🔎 Lihat lagi petunjuk sebelumnya</button>
+          </section>
+        ` : ""}
+        ${lastPanel ? `
         <section class="episode-complete">
-          <b>Episode selesai!</b>
-          <p>${episode.title}</p>
+          <b>🎉 Petualangan selesai!</b>
+          <p>Kamu sudah membaca semua 25 panel.</p>
         </section>
       ` : ""}
-      <div class="comic-controls">
-        <button id="prevPage" ${state.page === 0 ? "disabled" : ""}>‹ Sebelumnya</button>
-        <div class="dot-row">${episode.pageCount ? Array.from({ length: episode.pageCount }, (_, i) => `<i class="${i === state.page ? "active" : ""}"></i>`).join("") : ""}</div>
-        <button id="nextPage">${lastPage ? "Lanjut ➜" : "Berikutnya ›"}</button>
-      </div>
+        <div class="comic-controls">
+          <button id="prevPage" ${panelIndex === 0 ? "disabled" : ""}>⬅️ Sebelumnya</button>
+          <button id="nextPage">${lastPanel ? "Selesai 🎉" : "Lanjut ➡️"}</button>
+        </div>
+      </section>
     </main>
   `);
 
   document.querySelector("#comicBack").onclick = () => route("map");
   document.querySelector("#prevPage").onclick = () => {
-    if (state.page > 0) {
-      state.page -= 1;
-      renderComic();
-    }
+    if (panelIndex > 0) openPanel(panelIndex - 1);
   };
   document.querySelector("#nextPage").onclick = () => {
-    if (!lastPage) {
-      state.page += 1;
-      renderComic();
-    } else {
+    if (episodeLastPage) {
       completed.add(state.episode);
       store.set("completedEpisodes", [...completed]);
-      if (state.episode < episodes.length - 1) openEpisode(state.episode + 1);
-      else route("map");
+    }
+    if (!lastPanel) {
+      openPanel(panelIndex + 1);
+    } else {
+      route("map");
     }
   };
+
+  document.querySelectorAll("[data-panel-target]").forEach((button) => {
+    button.addEventListener("click", () => openPanel(Number(button.dataset.panelTarget)));
+  });
+  document.querySelectorAll("[data-answer]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const feedback = document.querySelector("#panelFeedback");
+      const answerIsCorrect = Number(button.dataset.answer) === panelQuiz.answer;
+      feedback.textContent = answerIsCorrect ? panelQuiz.success : panelQuiz.error;
+      feedback.className = `panel-feedback ${answerIsCorrect ? "is-correct" : "is-incorrect"}`;
+      if (answerIsCorrect && !solvedPanelQuizzes.has(`${state.episode}-${state.page}`)) {
+        solvedPanelQuizzes.add(`${state.episode}-${state.page}`);
+        store.set("solvedPanelQuizzes", [...solvedPanelQuizzes]);
+        document.querySelector("#starCount").textContent = solvedPanelQuizzes.size;
+      }
+    });
+  });
 }
 
 const aiReplies = [

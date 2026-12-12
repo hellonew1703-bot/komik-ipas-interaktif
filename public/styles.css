@@ -390,6 +390,188 @@ button { cursor: pointer; }
   .chat-box { min-height: 480px; }
 }
 
+body:has(.comic-screen) {
+  display: flex;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px;
+  background-color: #fff5f8;
+  background-image: radial-gradient(#ffd6e5 2px, transparent 2px);
+  background-size: 24px 24px;
+}
+body:has(.comic-screen) .phone-shell {
+  width: min(100%, 560px);
+  min-height: 0;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+}
+.comic-screen {
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 4px solid #ffe0eb;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 12px 30px #ff6b9d26;
+  animation: comic-pop-in .35s ease;
+}
+@keyframes comic-pop-in {
+  from { transform: scale(.97); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.comic-heading {
+  min-height: 58px;
+  grid-template-columns: 58px 1fr auto;
+  gap: 8px;
+  padding: 10px 14px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff8fab, #ff6b9d);
+}
+.comic-heading b {
+  font-size: 16px;
+  font-weight: 900;
+  text-align: left;
+}
+.comic-heading .back-button {
+  color: white;
+  font-size: 13px;
+}
+.comic-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.comic-pill {
+  padding: 5px 9px;
+  border-radius: 20px;
+  color: white;
+  background: #ffffff40;
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.panel-area { padding: 16px; }
+.comic-frame.panel-frame {
+  position: relative;
+  margin: 0 0 14px;
+  padding: 8px;
+  overflow: hidden;
+  border: 3px solid #ffd166;
+  border-radius: 20px;
+  background: #fff9ec;
+  box-shadow: none;
+}
+.panel-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.panel-tag {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 14px;
+  padding: 5px 10px;
+  border-radius: 12px;
+  color: #3d3448;
+  background: #ffd166;
+  font-size: 11px;
+  font-weight: 900;
+  box-shadow: 0 2px 6px #00000014;
+}
+.dialogue-box {
+  margin-bottom: 12px;
+  padding: 13px 15px;
+  border: 2px solid #cceaff;
+  border-radius: 18px;
+  background: #f4faff;
+}
+.speaker-name {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 3px 11px;
+  border-radius: 10px;
+  color: white;
+  background: #6bc5ff;
+  font-size: 12px;
+  font-weight: 900;
+}
+.dialogue-box p { margin: 0; line-height: 1.5; }
+.panel-quiz, .panel-branch {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 12px;
+  padding: 13px;
+  border: 2px solid #ffe082;
+  border-radius: 18px;
+  background: #fff8e7;
+}
+.panel-quiz > b, .panel-branch > b { color: #b76b00; }
+.panel-quiz > p { margin: 0; font-weight: 900; line-height: 1.4; }
+.panel-choices { display: grid; gap: 8px; }
+.panel-choice {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 2px solid #e2d9f3;
+  border-radius: 14px;
+  color: #3d3448;
+  background: white;
+  text-align: left;
+  font-weight: 800;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.panel-choice:hover {
+  transform: translateY(-1px);
+  border-color: #ff6b9d;
+  background: #fff0f5;
+}
+.panel-feedback { display: none; }
+.panel-feedback.is-correct, .panel-feedback.is-incorrect {
+  display: block;
+  padding: 9px 11px;
+  border-radius: 12px;
+  font-weight: 800;
+}
+.panel-feedback.is-correct { color: #047857; background: #e3fcf5; }
+.panel-feedback.is-incorrect { color: #b91c1c; background: #ffecec; }
+.episode-complete {
+  margin-bottom: 12px;
+  border-color: #06d6a0;
+  color: #047857;
+  background: #e3fcf5;
+}
+.comic-controls {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 2px dashed #ffe0eb;
+}
+.comic-controls button {
+  border: 2px solid #ffc2d6;
+  border-radius: 14px;
+  color: #3d3448;
+  background: #fff5f8;
+}
+.comic-controls button:last-child {
+  border: 0;
+  color: white;
+  background: #ff6b9d;
+  box-shadow: 0 4px 0 #d94a7a;
+}
+.comic-controls button:disabled { opacity: .4; }
+@media (max-width: 390px) {
+  body:has(.comic-screen) { padding: 8px; }
+  .comic-heading { grid-template-columns: 48px 1fr auto; padding-inline: 9px; }
+  .comic-heading b { font-size: 14px; }
+  .comic-pill { padding-inline: 7px; font-size: 11px; }
+  .panel-area { padding: 12px; }
+}
+
 @keyframes floaty {
   0%, 100% { transform: translateY(0) rotate(-3deg); }
   50% { transform: translateY(-10px) rotate(4deg); }
