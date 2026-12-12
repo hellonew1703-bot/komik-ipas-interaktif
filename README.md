@@ -22,8 +22,12 @@ npm start
 
 Pada server publik, tambahkan API key sebagai environment variable hosting—jangan menaruhnya di JavaScript browser.
 
+## Deploy ke Vercel
+
+1. Import repository ini ke Vercel dan gunakan pengaturan build default.
+2. Jika ingin mengaktifkan Tanya AI, tambahkan `GEMINI_API_KEY` atau `OPENAI_API_KEY` di Environment Variables proyek Vercel.
+3. Setelah deployment berhasil, buka URL Vercel dan pilih menu QR Code. Endpoint di folder `api/` menangani Tanya AI dan pembuatan QR.
+
 ## QR Code
 
-1. Jalankan aplikasi dan unggah ke hosting dengan HTTPS.
-2. Buka menu QR Code pada aplikasi.
-3. Cetak atau tampilkan QR yang dibuat dari URL publik.
+Menu QR Code membuat kode dari URL situs yang sedang dibuka. Cetak atau bagikan QR tersebut setelah aplikasi memiliki URL publik.
