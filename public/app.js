@@ -157,11 +157,12 @@ function renderEpisodes() {
 function renderReader() {
   const episode = episodes[state.episode];
   const lastPanel = state.panel === episode.pageCount - 1;
+  const imageURL = new URL(`${episode.artwork}/page-${state.panel + 1}.jpg`, import.meta.url);
   shell(`
     <main class="content reader">
       <h2>Episode ${state.episode + 1}: ${episode.title}</h2>
       <figure class="comic-page">
-        <img src="${episode.artwork}/page-${state.panel + 1}.jpg" alt="${episode.title}, halaman ${state.panel + 1}" decoding="async">
+        <img src="${imageURL}" alt="${episode.title}, halaman ${state.panel + 1}" decoding="async">
         <figcaption>Halaman ${state.panel + 1} dari ${episode.pageCount}</figcaption>
       </figure>
       ${lastPanel ? renderChallenge(episode) : ""}
