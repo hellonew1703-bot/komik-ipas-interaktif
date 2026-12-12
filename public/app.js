@@ -3,327 +3,518 @@ const app = document.querySelector("#app");
 const episodes = [
   {
     title: "Misteri Buah yang Menempel di Kulkas",
-    short: "Magnet dan benda magnetis",
-    emoji: "🧲",
+    short: "Benda magnetis dan non-magnetis",
+    icon: "🧲",
     artwork: "./images/episode-1",
-    pageCount: 5,
-    challenge: { question: "Benda mana yang termasuk feromagnetik?", options: ["Karet", "Paku besi", "Kertas"], answer: 1 }
+    pageCount: 5
   },
   {
     title: "Jurus Rahasia Membuat Magnet",
-    short: "Menggosok, induksi, elektromagnet",
-    emoji: "🧲",
+    short: "Menggosok, induksi, dan elektromagnet",
+    icon: "🧲",
     artwork: "./images/episode-2",
-    pageCount: 5,
-    challenge: { question: "Cara membuat magnet yang memakai kumparan dan arus listrik adalah...", options: ["Menggosok", "Induksi", "Elektromagnetik"], answer: 2 }
+    pageCount: 5
   },
   {
     title: "Kenapa Mobil Balap Budi Mogok?",
-    short: "Baterai, kutub, dan arus tertutup",
-    emoji: "🏎️",
+    short: "Baterai, arus tertutup, keselamatan",
+    icon: "🏎️",
     artwork: "./images/episode-3",
-    pageCount: 5,
-    challenge: { question: "Bagaimana arah pemasangan baterai yang aman untuk percobaan?", options: ["Sembarang", "Mengikuti kutub + dan -", "Langsung sentuh kabel"], answer: 1 }
+    pageCount: 5
   },
   {
     title: "Proyek Lampu Kota Cilik",
     short: "Rangkaian seri dan paralel",
-    emoji: "🏙️",
+    icon: "💡",
     artwork: "./images/episode-4",
-    pageCount: 5,
-    challenge: { question: "Jika satu lampu paralel mati, lampu lain tetap menyala karena...", options: ["Memiliki jalur sendiri", "Tidak ada arus", "Baterai habis"], answer: 0 }
+    pageCount: 5
   },
   {
-    title: "Dari Kompas Kuno Hingga Kereta Melayang",
+    title: "Dari Kompas Hingga Kereta Melayang",
     short: "Kompas, Bumi, dan Maglev",
-    emoji: "🧭",
+    icon: "🧭",
     artwork: "./images/episode-5",
-    pageCount: 5,
-    challenge: { question: "Prinsip kerja kereta Maglev memanfaatkan...", options: ["Gaya gesek udara", "Gaya tolak magnet", "Roda besar"], answer: 1 }
+    pageCount: 5
   }
 ];
 
 const quiz = [
-  ["Benda yang ditarik kuat oleh magnet disebut...", ["plastik", "feromagnetik", "non-magnetik"], 1],
-  ["Menggosok paku searah berulang kali dapat menghasilkan...", ["magnet buatan", "listrik panas", "plastik"], 0],
-  ["Kutub baterai dilambangkan positif dan...", ["netral", "negatif", "atas"], 1],
-  ["Jangan menyentuh listrik saat tangan...", ["kering", "basah", "berkancing"], 1],
-  ["Rangkaian lampu satu jalur adalah rangkaian...", ["seri", "paralel", "putus"], 0],
-  ["Pada rangkaian paralel, lampu dapat menyala secara...", ["mandiri", "bersama lalu mati", "acak"], 0],
-  ["Jarum kompas menunjuk arah magnet Bumi. Ini membantu...", ["memasak", "navigasi", "menjahit"], 1],
-  ["Kereta Maglev melayang menggunakan gaya...", ["tarik menempel", "tolak-menolak magnet", "gesekan roda"], 1]
+  {
+    type: "mcq",
+    topic: "Magnet",
+    question: "Benda yang dapat ditarik kuat oleh magnet disebut...",
+    options: ["Benda magnetis", "Benda non-magnetis", "Benda transparan"],
+    answer: 0,
+    explanation: "Besi dan baja termasuk benda magnetis."
+  },
+  {
+    type: "tf",
+    topic: "Magnet",
+    question: "Kayu dan plastik termasuk benda magnetis.",
+    answer: false,
+    explanation: "Kayu dan plastik tidak ditarik magnet, jadi termasuk benda non-magnetis."
+  },
+  {
+    type: "order",
+    topic: "Membuat Magnet",
+    question: "Urutkan jurus membuat magnet yang dipelajari!",
+    options: ["Menggosok searah", "Induksi", "Elektromagnetik"],
+    answer: ["Menggosok searah", "Induksi", "Elektromagnetik"],
+    explanation: "Urutannya menggosok, induksi, lalu elektromagnetik."
+  },
+  {
+    type: "mcq",
+    topic: "Listrik",
+    question: "Jika baterai terpasang terbalik, arus pada rangkaian...",
+    options: ["Tidak mengalir", "Selalu mengalir", "Menjadi suara"],
+    answer: 0,
+    explanation: "Kutub harus terpasang benar agar rangkaian tertutup terbentuk."
+  },
+  {
+    type: "sort",
+    topic: "Rangkaian",
+    question: "Kelompokkan ciri rangkaian berikut!",
+    left: "Seri",
+    right: "Paralel",
+    items: [
+      ["Satu jalur", "Seri"],
+      ["Jalur bercabang", "Paralel"],
+      ["Satu lampu putus, semua padam", "Seri"],
+      ["Tiap cabang bisa sakelar sendiri", "Paralel"]
+    ],
+    explanation: "Seri memakai satu jalur; paralel memiliki cabang."
+  },
+  {
+    type: "mcq",
+    topic: "Teknologi",
+    question: "Kereta Maglev melayang karena memanfaatkan...",
+    options: ["Gaya magnet", "Roda karet", "Mesin uap"],
+    answer: 0,
+    explanation: "Gaya magnet mengurangi gesekan dengan rel."
+  }
 ];
 
-let state = {
-  view: "home",
-  episode: 0,
-  panel: 0,
-  provider: "gemini",
-  quizIndex: 0,
-  quizScore: 0,
-  answered: false
+const store = {
+  get(key, fallback) {
+    try {
+      const value = localStorage.getItem(key);
+      return value === null ? fallback : JSON.parse(value);
+    } catch {
+      return fallback;
+    }
+  },
+  set(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {}
+  }
 };
 
-const progress = JSON.parse(localStorage.getItem("ipas-progress") || "{}");
+let state = {
+  view: "cover",
+  episode: 0,
+  page: 0,
+  quizIndex: 0,
+  quizScore: 0,
+  quizLocked: false
+};
 
-function saveProgress() {
-  localStorage.setItem("ipas-progress", JSON.stringify(progress));
-}
+let completed = new Set(store.get("completedEpisodes", []));
 
 function shell(content) {
   app.innerHTML = `
-    <div class="app-shell">
+    <div class="phone-shell">
       <header class="topbar">
-        <button class="icon-button" id="backHome" aria-label="Beranda">⌂</button>
-        <h1>IPAS Kelas V</h1>
-        <button class="icon-button" id="share" aria-label="Bagikan">⌁</button>
+        <button class="round-button" id="homeButton" aria-label="Beranda">⌂</button>
+        <div>
+          <small>Belajar sambil berpetualang</small>
+          <strong>IPAS Kelas V</strong>
+        </div>
+        <button class="round-button" id="musicButton" aria-label="Suara">♪</button>
       </header>
       ${content}
-      <nav class="bottom-nav">
-        ${navButton("home", "🏠", "Beranda")}
-        ${navButton("episodes", "📚", "Episode")}
-        ${navButton("ai", "🤖", "Tanya AI")}
-        ${navButton("quiz", "✅", "Evaluasi")}
-      </nav>
-    </div>`;
-  bindGlobal();
-}
-
-function navButton(view, icon, label) {
-  return `<button class="${state.view === view ? "active" : ""}" data-view="${view}"><span>${icon}</span><small>${label}</small></button>`;
-}
-
-function bindGlobal() {
-  document.querySelector("#backHome")?.addEventListener("click", () => route("home"));
-  document.querySelector("#share")?.addEventListener("click", () => route("qr"));
-  document.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => route(button.dataset.view)));
+    </div>
+  `;
+  document.querySelector("#homeButton").onclick = () => route("map");
+  document.querySelector("#musicButton").onclick = (event) => {
+    event.currentTarget.classList.toggle("on");
+  };
 }
 
 function route(view) {
   state.view = view;
-  if (view === "home") renderHome();
-  if (view === "episodes") renderEpisodes();
-  if (view === "reader") renderReader();
+  if (view === "cover") renderCover();
+  if (view === "map") renderMap();
+  if (view === "comic") renderComic();
   if (view === "ai") renderAI();
   if (view === "quiz") renderQuiz();
   if (view === "qr") renderQR();
   window.scrollTo(0, 0);
 }
 
-function renderHome() {
+function renderCover() {
   shell(`
-    <main class="content">
-      <section class="hero">
-        <div class="mascot">🧑🏽‍🔬</div>
-        <h2>Petualangan IPAS</h2>
-        <p>Ikuti Siti, Budi, dan Bu Dewi untuk menjelajahi magnet, listrik, dan teknologi.</p>
-      </section>
-      <div class="stack">
-        <button class="primary-btn" id="start">Mulai Petualangan Komik</button>
-        <button class="secondary-btn" id="openAI">Tanya Sobat AI</button>
-        <button class="secondary-btn" id="openGuide">Petunjuk Belajar</button>
+    <main class="cover">
+      <div class="cover-sky"><span>☁</span><span>☁</span></div>
+      <div class="hero-badge">BAB 3</div>
+      <div class="cover-art">
+        <div class="kid">🧑🏽‍🔬</div>
+        <div class="magnet">🧲</div>
       </div>
+      <h1>Petualangan<br><em>Magnet & Listrik</em></h1>
+      <p>Baca komik, selesaikan tantangan, dan uji pemahamanmu!</p>
+      <button class="start-button" id="startButton">Mulai Petualangan <span>➜</span></button>
     </main>
   `);
-  document.querySelector("#start").addEventListener("click", () => route("episodes"));
-  document.querySelector("#openAI").addEventListener("click", () => route("ai"));
-  document.querySelector("#openGuide").addEventListener("click", () => {
-    alert("1. Pilih episode.\n2. Geser panel cerita.\n3. Jawab tantangan.\n4. Tanyakan materi sulit.\n5. Kerjakan evaluasi akhir.");
+  document.querySelector("#startButton").onclick = () => route("map");
+}
+
+function renderMap() {
+  const percent = Math.round((completed.size / episodes.length) * 100);
+  const nodes = episodes.map((episode, index) => `
+    <button class="map-node ${completed.has(index) ? "done" : ""}" data-node="episode" data-index="${index}">
+      <span class="node-icon">${completed.has(index) ? "✓" : episode.icon}</span>
+      <span class="node-copy"><b>Episode ${index + 1}</b><small>${episode.title}</small></span>
+    </button>
+  `).join("");
+
+  shell(`
+    <main class="map-screen">
+      <div class="map-heading">
+        <div><small>Peta Petualangan</small><h2>Bab 3: Magnet & Listrik</h2></div>
+        <div class="progress-bubble"><b>${completed.size}/5</b><small>episode</small></div>
+      </div>
+      <div class="progress-track"><span style="width:${percent}%"></span></div>
+      <div class="map-path">
+        ${nodes}
+        <button class="map-node ai-node" data-node="ai">
+          <span class="node-icon">🤖</span>
+          <span class="node-copy"><b>Tanya Sobat AI</b><small>Bertanya dan belajar</small></span>
+        </button>
+        <button class="map-node quiz-node" data-node="quiz">
+          <span class="node-icon">🏆</span>
+          <span class="node-copy"><b>Quiz Evaluasi</b><small>Uji pemahamanmu</small></span>
+        </button>
+      </div>
+      <button class="reset-button" id="resetButton">Mulai Ulang Progress</button>
+    </main>
+  `);
+
+  document.querySelectorAll("[data-node]").forEach((node) => {
+    node.onclick = () => {
+      if (node.dataset.node === "episode") openEpisode(Number(node.dataset.index));
+      if (node.dataset.node === "ai") route("ai");
+      if (node.dataset.node === "quiz") {
+        state.quizIndex = 0;
+        state.quizScore = 0;
+        state.quizLocked = false;
+        route("quiz");
+      }
+    };
   });
+  document.querySelector("#resetButton").onclick = () => {
+    completed = new Set();
+    store.set("completedEpisodes", []);
+    renderMap();
+  };
 }
 
-function renderEpisodes() {
-  shell(`
-    <main class="content">
-      <h2>Pilih Episode</h2>
-      <p>Temukan konsep baru pada setiap petualangan.</p>
-      <div class="episode-grid">
-        ${episodes.map((episode, index) => `
-          <button class="episode-card ${progress[`episode-${index}`] ? "done" : ""}" data-episode="${index}">
-            <div class="episode-number">${index + 1}</div>
-            <div><strong>${episode.title}</strong><small>${episode.short}</small></div>
-          </button>
-        `).join("")}
-      </div>
-    </main>
-  `);
-  document.querySelectorAll("[data-episode]").forEach((button) => button.addEventListener("click", () => {
-    state.episode = Number(button.dataset.episode);
-    state.panel = 0;
-    route("reader");
-  }));
+function openEpisode(index) {
+  state.episode = index;
+  state.page = 0;
+  route("comic");
 }
 
-function renderReader() {
+function renderComic() {
   const episode = episodes[state.episode];
-  const lastPanel = state.panel === episode.pageCount - 1;
-  const imageURL = new URL(`${episode.artwork}/page-${state.panel + 1}.jpg`, import.meta.url);
+  const lastPage = state.page === episode.pageCount - 1;
+  const imageURL = new URL(`${episode.artwork}/page-${state.page + 1}.jpg`, import.meta.url);
+
   shell(`
-    <main class="content reader">
-      <h2>Episode ${state.episode + 1}: ${episode.title}</h2>
-      <figure class="comic-page">
-        <img src="${imageURL}" alt="${episode.title}, halaman ${state.panel + 1}" decoding="async">
-        <figcaption>Halaman ${state.panel + 1} dari ${episode.pageCount}</figcaption>
+    <main class="comic-screen">
+      <div class="comic-heading">
+        <button class="back-button" id="comicBack">‹ Peta</button>
+        <b>Episode ${state.episode + 1} · ${state.page + 1}/${episode.pageCount}</b>
+        <span>${episode.icon}</span>
+      </div>
+      <figure class="comic-frame">
+        <img src="${imageURL}" alt="${episode.title}, halaman ${state.page + 1}">
+        <figcaption>Halaman ${state.page + 1} dari ${episode.pageCount}</figcaption>
       </figure>
-      ${lastPanel ? renderChallenge(episode) : ""}
-      <div class="reader-controls">
-        <button id="previous" ${state.panel === 0 ? "disabled" : ""}>← Sebelumnya</button>
-        <button id="next">${lastPanel ? "Selesai membaca" : "Berikutnya →"}</button>
+      ${lastPage ? `
+        <section class="episode-complete">
+          <b>Episode selesai!</b>
+          <p>${episode.title}</p>
+        </section>
+      ` : ""}
+      <div class="comic-controls">
+        <button id="prevPage" ${state.page === 0 ? "disabled" : ""}>‹ Sebelumnya</button>
+        <div class="dot-row">${episode.pageCount ? Array.from({ length: episode.pageCount }, (_, i) => `<i class="${i === state.page ? "active" : ""}"></i>`).join("") : ""}</div>
+        <button id="nextPage">${lastPage ? "Lanjut ➜" : "Berikutnya ›"}</button>
       </div>
     </main>
   `);
-  document.querySelector("#previous").addEventListener("click", () => {
-    state.panel = Math.max(0, state.panel - 1);
-    renderReader();
-  });
-  document.querySelector("#next").addEventListener("click", () => {
-    if (!lastPanel) {
-      state.panel += 1;
-      renderReader();
+
+  document.querySelector("#comicBack").onclick = () => route("map");
+  document.querySelector("#prevPage").onclick = () => {
+    if (state.page > 0) {
+      state.page -= 1;
+      renderComic();
+    }
+  };
+  document.querySelector("#nextPage").onclick = () => {
+    if (!lastPage) {
+      state.page += 1;
+      renderComic();
     } else {
-      route("episodes");
+      completed.add(state.episode);
+      store.set("completedEpisodes", [...completed]);
+      if (state.episode < episodes.length - 1) openEpisode(state.episode + 1);
+      else route("map");
     }
-  });
-  document.querySelectorAll("[data-answer]").forEach((button) => button.addEventListener("click", () => {
-    if (button.dataset.answered === "true") return;
-    const selected = Number(button.dataset.answer);
-    const correct = episode.challenge.answer;
-    document.querySelectorAll("[data-answer]").forEach((option) => {
-      option.dataset.answered = "true";
-      if (Number(option.dataset.answer) === correct) option.classList.add("correct");
-    });
-    if (selected !== correct) button.classList.add("wrong");
-    const feedback = document.querySelector("#challengeFeedback");
-    feedback.textContent = selected === correct ? "Hebat! Jawabanmu tepat." : "Belum tepat. Perhatikan fakta pada cerita.";
-    if (selected === correct) {
-      progress[`episode-${state.episode}`] = true;
-      saveProgress();
-    }
-  }));
+  };
 }
 
-function renderChallenge(episode) {
-  return `
-    <section class="challenge">
-      <strong>Tantangan Refleksi</strong>
-      <p>${episode.challenge.question}</p>
-      <div class="options">
-        ${episode.challenge.options.map((option, index) => `<button class="option" data-answer="${index}">${option}</button>`).join("")}
-      </div>
-      <div class="feedback" id="challengeFeedback"></div>
-    </section>
-  `;
-}
+const aiReplies = [
+  { words: ["magnetis", "besi", "baja", "ditarik"], text: "Benda magnetis adalah benda yang dapat ditarik oleh magnet, misalnya paku, sendok besi, dan baja." },
+  { words: ["non", "kayu", "plastik", "kertas"], text: "Kayu, plastik, dan kertas termasuk benda non-magnetis karena tidak ditarik oleh magnet." },
+  { words: ["gosok", "menggosok", "searah"], text: "Cara menggosok searah: gosokkan magnet ke paku dengan arah yang sama dan tidak bolak-balik." },
+  { words: ["induksi"], text: "Induksi adalah membuat benda besi mendapat sifat magnet karena pengaruh magnet yang diletakkan di dekatnya." },
+  { words: ["elektromagnet", "kawat", "baterai"], text: "Elektromagnet dibuat dari paku yang dililit kawat tembaga lalu dihubungkan ke baterai. Sifatnya hilang saat arus listrik berhenti." },
+  { words: ["seri"], text: "Pada rangkaian seri, lampu terpasang dalam satu jalur. Jika satu lampu putus, lampu lain ikut mati." },
+  { words: ["paralel", "cabang"], text: "Pada rangkaian paralel, jalurnya bercabang. Jika satu cabang mati, lampu di cabang lain tetap menyala." },
+  { words: ["kompas", "bumi", "utara"], text: "Bumi bertindak seperti magnet raksasa, sehingga jarum kompas menunjuk arah utara-selatan." },
+  { words: ["maglev", "melayang"], text: "Kereta Maglev melayang dengan gaya tolak-menolak magnet, sehingga gesekan terhadap rel berkurang." }
+];
 
 function renderAI() {
   shell(`
-    <main class="content ai-box">
-      <h2>Tanya Sobat AI</h2>
-      <p>Pilih layanan, lalu tanyakan materi yang belum kamu pahami.</p>
-      <div class="provider">
-        <button class="${state.provider === "gemini" ? "active" : ""}" data-provider="gemini">Gemini</button>
-        <button class="${state.provider === "openai" ? "active" : ""}" data-provider="openai">ChatGPT</button>
+    <main class="ai-screen">
+      <div class="ai-heading"><div class="ai-avatar">🤖</div><div><small>Asisten Belajar</small><h2>Halo, aku Sobat IPAS!</h2></div></div>
+      <div class="chat-box" id="chatBox">
+        <div class="chat-message ai"><span>Hai! Tanyakan magnet, listrik, rangkaian, kompas, atau Maglev.</span></div>
       </div>
-      <div class="chat" id="chat">
-        <div class="bubble ai">Halo! Aku Sobat IPAS. Coba tanyakan misalnya, “Mengapa lampu seri ikut mati?”</div>
+      <div class="quick-questions">
+        <button>Apa itu benda magnetis?</button>
+        <button>Bagaimana membuat magnet?</button>
+        <button>Apa beda seri dan paralel?</button>
       </div>
       <form class="chat-form" id="chatForm">
-        <input id="chatInput" required placeholder="Tulis pertanyaanmu..." autocomplete="off">
-        <button class="primary-btn" style="width:auto;padding:12px" type="submit">Kirim</button>
+        <input id="chatInput" placeholder="Tulis pertanyaanmu..." autocomplete="off" required>
+        <button type="submit">➤</button>
       </form>
     </main>
   `);
-  document.querySelectorAll("[data-provider]").forEach((button) => button.addEventListener("click", () => {
-    state.provider = button.dataset.provider;
-    renderAI();
-  }));
-  const form = document.querySelector("#chatForm");
-  form.addEventListener("submit", async (event) => {
+
+  document.querySelectorAll(".quick-questions button").forEach((button) => {
+    button.onclick = () => sendAI(button.textContent);
+  });
+  document.querySelector("#chatForm").onsubmit = (event) => {
     event.preventDefault();
     const input = document.querySelector("#chatInput");
-    const message = input.value.trim();
-    if (!message) return;
-    const chat = document.querySelector("#chat");
-    chat.insertAdjacentHTML("beforeend", `<div class="bubble user"></div>`);
-    chat.lastElementChild.textContent = message;
+    sendAI(input.value);
     input.value = "";
-    chat.insertAdjacentHTML("beforeend", `<div class="bubble ai">Sedang berpikir...</div>`);
-    try {
-      chat.lastElementChild.textContent =
-        "Versi GitHub Pages belum terhubung ke layanan AI server. Gunakan ringkasan materi pada setiap episode.";
-    } catch {
-      chat.lastElementChild.textContent = "Koneksi AI belum tersedia. Coba lagi nanti.";
-    }
-  });
+  };
+}
+
+function sendAI(question) {
+  const message = question.trim();
+  if (!message) return;
+  const chat = document.querySelector("#chatBox");
+  chat.insertAdjacentHTML("beforeend", `<div class="chat-message user"><span></span></div>`);
+  chat.lastElementChild.querySelector("span").textContent = message;
+
+  const lower = message.toLowerCase();
+  const match = aiReplies.find((item) => item.words.some((word) => lower.includes(word)));
+  const answer = match ? match.text : "Pertanyaanmu menarik. Baca kembali episode yang sesuai, lalu coba hubungkan jawabanmu dengan contoh dalam komik.";
+  setTimeout(() => {
+    chat.insertAdjacentHTML("beforeend", `<div class="chat-message ai"><span></span></div>`);
+    chat.lastElementChild.querySelector("span").textContent = answer;
+    chat.scrollTop = chat.scrollHeight;
+  }, 180);
 }
 
 function renderQuiz() {
   if (state.quizIndex >= quiz.length) {
     shell(`
-      <main class="content">
-        <section class="hero">
-          <div class="mascot">🏆</div>
-          <h2>Evaluasi Selesai</h2>
-          <p>Skor kamu: <strong>${state.quizScore} dari ${quiz.length}</strong></p>
-        </section>
-        <button class="primary-btn" id="retry">Ulangi Evaluasi</button>
+      <main class="quiz-screen result-screen">
+        <div class="result-icon">🏆</div>
+        <small>Evaluasi selesai</small>
+        <h2>Nilai Kamu</h2>
+        <div class="score-ring">${state.quizScore}/${quiz.length}</div>
+        <p>${state.quizScore >= 5 ? "Luar biasa! Kamu sudah sangat paham." : "Bagus! Coba baca ulang episode yang masih sulit."}</p>
+        <button class="start-button" id="quizMap">Kembali ke Peta</button>
+        <button class="reset-button" id="quizAgain">Ulangi Quiz</button>
       </main>
     `);
-    document.querySelector("#retry").addEventListener("click", () => {
+    document.querySelector("#quizMap").onclick = () => route("map");
+    document.querySelector("#quizAgain").onclick = () => {
       state.quizIndex = 0;
       state.quizScore = 0;
-      state.answered = false;
+      state.quizLocked = false;
       renderQuiz();
-    });
+    };
     return;
   }
 
-  const [question, options, answer] = quiz[state.quizIndex];
+  const question = quiz[state.quizIndex];
+  state.quizLocked = false;
   shell(`
-    <main class="content">
-      <h2>Evaluasi Bab 3</h2>
-      <div class="progress"><div style="width:${((state.quizIndex + 1) / quiz.length) * 100}%"></div></div>
-      <section class="quiz-card">
-        <strong>${state.quizIndex + 1}. ${question}</strong>
-        <div class="options">
-          ${options.map((option, index) => `<button class="option" data-quiz-answer="${index}">${option}</button>`).join("")}
-        </div>
-        <div class="feedback" id="quizFeedback"></div>
-      </section>
+    <main class="quiz-screen">
+      <div class="quiz-heading">
+        <button class="back-button" id="quizBack">‹ Peta</button>
+        <span>${state.quizIndex + 1}/${quiz.length}</span>
+      </div>
+      <div class="quiz-progress"><i style="width:${((state.quizIndex + 1) / quiz.length) * 100}%"></i></div>
+      <div class="topic-chip">${question.topic}</div>
+      <h2>${question.question}</h2>
+      <div id="quizBody"></div>
+      <div class="feedback" id="quizFeedback"></div>
+      <button class="start-button" id="quizNext" disabled>Lanjut ➜</button>
     </main>
   `);
-  document.querySelectorAll("[data-quiz-answer]").forEach((button) => button.addEventListener("click", () => {
-    if (state.answered) return;
-    state.answered = true;
-    const selected = Number(button.dataset.quizAnswer);
-    document.querySelectorAll("[data-quiz-answer]").forEach((option) => {
-      if (Number(option.dataset.quizAnswer) === answer) option.classList.add("correct");
+  document.querySelector("#quizBack").onclick = () => route("map");
+
+  const body = document.querySelector("#quizBody");
+  if (question.type === "mcq") {
+    body.className = "answer-list";
+    body.innerHTML = question.options.map((option, index) =>
+      `<button class="answer" data-index="${index}"><b>${"ABCD"[index]}</b><span>${option}</span></button>`
+    ).join("");
+  }
+  if (question.type === "tf") {
+    body.className = "answer-list true-false";
+    body.innerHTML = `<button class="answer" data-answer="true"><b>✓</b><span>Benar</span></button><button class="answer" data-answer="false"><b>✕</b><span>Salah</span></button>`;
+  }
+  if (question.type === "order") {
+    let chosen = [];
+    body.className = "order-builder";
+    body.innerHTML = `<div class="order-slots"></div><div class="order-options"></div>`;
+    const draw = () => {
+      const slots = body.querySelector(".order-slots");
+      slots.innerHTML = question.options.map((_, index) => {
+        const item = chosen[index];
+        return `<button class="order-slot" data-remove="${index}" ${item ? "" : "disabled"}><b>${index + 1}</b><span>${item || "Pilih langkah"}</span></button>`;
+      }).join("");
+      body.querySelector(".order-options").innerHTML = question.options.map((option, index) => {
+        if (chosen.includes(option)) return "";
+        return `<button class="order-option" data-option="${index}">${option}</button>`;
+      }).join("");
+      body.querySelectorAll("[data-option]").forEach((button) => {
+        button.onclick = () => {
+          if (state.quizLocked) return;
+          chosen.push(question.options[Number(button.dataset.option)]);
+          draw();
+          if (chosen.length === question.options.length) {
+            const correct = chosen.every((item, index) => item === question.answer[index]);
+            finishQuizAnswer(correct);
+          }
+        };
+      });
+      body.querySelectorAll("[data-remove]").forEach((button) => {
+        button.onclick = () => {
+          if (state.quizLocked) return;
+          chosen.splice(Number(button.dataset.remove), 1);
+          document.querySelector("#quizNext").disabled = true;
+          draw();
+        };
+      });
+    };
+    draw();
+  }
+  if (question.type === "sort") {
+    let assignments = {};
+    body.className = "sort-builder";
+    body.innerHTML = `
+      <div class="sort-pool">${question.items.map((item, index) =>
+        `<button class="sort-item" data-item="${index}" data-selected="false">${item[0]}</button>`
+      ).join("")}</div>
+      <div class="sort-bins">
+        <button class="sort-bin" data-bin="${question.left}"><b>${question.left}</b><span></span></button>
+        <button class="sort-bin" data-bin="${question.right}"><b>${question.right}</b><span></span></button>
+      </div>
+    `;
+    let selected = null;
+    body.querySelectorAll(".sort-item").forEach((item) => {
+      item.onclick = () => {
+        if (state.quizLocked) return;
+        body.querySelectorAll(".sort-item").forEach((button) => button.classList.remove("selected"));
+        item.classList.add("selected");
+        selected = Number(item.dataset.item);
+      };
     });
-    if (selected !== answer) button.classList.add("wrong");
-    else state.quizScore += 1;
-    document.querySelector("#quizFeedback").textContent = selected === answer ? "Jawaban benar!" : "Jawaban kurang tepat.";
-    setTimeout(() => {
-      state.quizIndex += 1;
-      state.answered = false;
-      renderQuiz();
-    }, 900);
-  }));
+    body.querySelectorAll(".sort-bin").forEach((bin) => {
+      bin.onclick = () => {
+        if (state.quizLocked || selected === null) return;
+        const item = question.items[selected];
+        assignments[selected] = bin.dataset.bin;
+        bin.querySelector("span").insertAdjacentHTML("beforeend", `<i data-back="${selected}">${item[0]} ×</i>`);
+        body.querySelector(`[data-item="${selected}"]`).style.display = "none";
+        selected = null;
+        if (Object.keys(assignments).length === question.items.length) {
+          const correct = question.items.every((item, index) => assignments[index] === item[1]);
+          finishQuizAnswer(correct);
+        }
+      };
+    });
+  }
+
+  body.querySelectorAll("[data-index]").forEach((button) => {
+    button.onclick = () => {
+      if (state.quizLocked) return;
+      const correct = Number(button.dataset.index) === question.answer;
+      body.querySelectorAll("[data-index]").forEach((option) => {
+        if (Number(option.dataset.index) === question.answer) option.classList.add("correct");
+      });
+      if (!correct) button.classList.add("wrong");
+      finishQuizAnswer(correct);
+    };
+  });
+  body.querySelectorAll("[data-answer]").forEach((button) => {
+    button.onclick = () => {
+      if (state.quizLocked) return;
+      const selected = button.dataset.answer === "true";
+      const correct = selected === question.answer;
+      body.querySelectorAll("[data-answer]").forEach((option) => {
+        const value = option.dataset.answer === "true";
+        if (value === question.answer) option.classList.add("correct");
+      });
+      if (!correct) button.classList.add("wrong");
+      finishQuizAnswer(correct);
+    };
+  });
+
+  function finishQuizAnswer(correct) {
+    if (state.quizLocked) return;
+    state.quizLocked = true;
+    if (correct) state.quizScore += 1;
+    const feedback = document.querySelector("#quizFeedback");
+    feedback.className = `feedback ${correct ? "correct" : "wrong"}`;
+    feedback.textContent = `${correct ? "✅ Benar!" : "❌ Belum tepat."} ${question.explanation}`;
+    document.querySelector("#quizNext").disabled = false;
+  }
+
+  document.querySelector("#quizNext").onclick = () => {
+    state.quizIndex += 1;
+    renderQuiz();
+  };
 }
 
 function renderQR() {
   const url = `${location.origin}${location.pathname}`;
   shell(`
-    <main class="content qr">
-      <h2>Akses Lewat QR Code</h2>
-      <p>Di Google Chrome, buka situs ini lalu pilih menu <strong>Bagikan → Buat kode QR</strong>. Browser akan membuat QR secara lokal.</p>
-      <div class="qr-url"><strong>URL situs:</strong><br><small>${url}</small></div>
-      <button class="secondary-btn" id="copyURL">Salin URL Situs</button>
+    <main class="qr-screen">
+      <h2>Bagikan Kode QR</h2>
+      <p>Gunakan menu Bagikan atau QR Chrome dari URL berikut.</p>
+      <div class="qr-url">${url}</div>
+      <button class="start-button" id="copyUrl">Salin URL</button>
+      <button class="reset-button" id="backMap">Kembali ke Peta</button>
     </main>
   `);
-  document.querySelector("#copyURL").addEventListener("click", async () => {
+  document.querySelector("#copyUrl").onclick = async () => {
     await navigator.clipboard?.writeText(url);
-    alert("URL situs sudah disalin.");
-  });
+  };
+  document.querySelector("#backMap").onclick = () => route("map");
 }
 
-route("home");
+route("cover");

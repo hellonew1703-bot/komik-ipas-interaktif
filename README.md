@@ -2,6 +2,8 @@
 
 Aplikasi mobile web untuk Bab 3 IPAS kelas V: magnet, listrik, dan teknologi.
 
+Versi saat ini memiliki cover, peta petualangan, progres episode, pembaca komik, Sobat AI, quiz interaktif, dan menu QR/URL.
+
 ## Menjalankan
 
 ```bash
