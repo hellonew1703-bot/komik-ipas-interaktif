@@ -156,8 +156,13 @@ function renderCover() {
   shell(`
     <main class="cover">
       <div class="cover-sky"><span>☁</span><span>☁</span></div>
+      <div class="floating-sparkle sparkle-one">✦</div>
+      <div class="floating-sparkle sparkle-two">✿</div>
+      <div class="floating-sparkle sparkle-three">★</div>
       <div class="hero-badge">BAB 3</div>
       <div class="cover-art">
+        <div class="cover-sticker sticker-one">★</div>
+        <div class="cover-sticker sticker-two">♡</div>
         <div class="kid">🧑🏽‍🔬</div>
         <div class="magnet">🧲</div>
       </div>
